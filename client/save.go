@@ -49,13 +49,13 @@ func (c *Client) Save(ctx context.Context, file string) error {
 	return nil
 }
 
-func (c *Client) getRelationTypes(ctx context.Context, data Manifest, object *v2.ObjectType) error {
+func (c *Client) getRelationTypes(ctx context.Context, data Manifest, objType *v2.ObjectType) error {
 	token := ""
 	objRel := make(ObjectRelation, 0)
 
 	for {
 		relReq := &reader.GetRelationTypesRequest{
-			Param: &v2.ObjectTypeIdentifier{Id: &object.Id},
+			Param: &v2.ObjectTypeIdentifier{Name: &objType.Name},
 			Page:  &v2.PaginationRequest{Token: token},
 		}
 		resp, err := c.Reader.GetRelationTypes(ctx, relReq)
@@ -76,7 +76,7 @@ func (c *Client) getRelationTypes(ctx context.Context, data Manifest, object *v2
 		}
 	}
 
-	data[object.Name] = objRel
+	data[objType.Name] = objRel
 
 	return nil
 }
